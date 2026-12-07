@@ -129,7 +129,11 @@ public final class LauncherHelper {
         LOG.info("Launching game version: " + selectedVersion);
 
         Controllers.dialog(launchingStepsPane);
-        launch0();
+        Task.supplyAsync(Schedulers.io(), this::launch0)
+                .thenAcceptAsync(executor -> runLater(() -> {
+                    launchingStepsPane.setExecutor(executor, false);
+                    executor.start();
+                }));
     }
 
     public void makeLaunchScript(File scriptFile) {
@@ -138,7 +142,7 @@ public final class LauncherHelper {
         launch();
     }
 
-    private void launch0() {
+    private TaskExecutor launch0() {
         // https://github.com/HMCL-dev/HMCL/pull/4121
         PROCESSES.removeIf(it -> it.get() == null);
 
@@ -296,7 +300,7 @@ public final class LauncherHelper {
                         "launch.state.logging_in",
                         "launch.state.waiting_launching"))
                 .executor();
-        launchingStepsPane.setExecutor(executor, false);
+
         executor.addTaskListener(new TaskListener() {
 
             @Override
@@ -395,7 +399,7 @@ public final class LauncherHelper {
             }
         });
 
-        executor.start();
+        return executor;
     }
 
     private static Task<JavaRuntime> checkGameState(Profile profile, VersionSetting setting, Version version) {

@@ -48,7 +48,7 @@ public final class Schedulers {
         if (IO_EXECUTOR == null) {
             synchronized (Schedulers.class) {
                 if (IO_EXECUTOR == null) {
-                    IO_EXECUTOR = threadPool("IO", true, 4, 10, TimeUnit.SECONDS);
+                    IO_EXECUTOR = threadPool("IO", true, 8, 10, TimeUnit.SECONDS);
                 }
             }
         }

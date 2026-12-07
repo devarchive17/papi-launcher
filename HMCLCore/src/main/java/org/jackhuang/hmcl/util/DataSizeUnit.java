@@ -18,6 +18,8 @@
 package org.jackhuang.hmcl.util;
 
 import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.Locale;
 
 /**
  * @author Glavo
@@ -30,7 +32,8 @@ public enum DataSizeUnit {
     TERABYTES;
 
     private static final DataSizeUnit[] VALUES = values();
-    private static final DecimalFormat FORMAT = new DecimalFormat("#.##");
+    // Locale.ROOT keeps "." as the decimal separator on any system locale (e.g. "," in es_ES)
+    private static final DecimalFormat FORMAT = new DecimalFormat("#.##", DecimalFormatSymbols.getInstance(Locale.ROOT));
 
     public static String format(long bytes) {
         for (int i = VALUES.length - 1; i > 0; i--) {

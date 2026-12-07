@@ -123,6 +123,23 @@ public final class ContainerManager {
         return container;
     }
 
+    // --- Manual order ---
+
+    /** Moves a container to the position of another one, preserving the manual list order. */
+    public void moveContainer(UUID movedId, UUID targetId) {
+        int from = -1, to = -1;
+        for (int i = 0; i < containers.size(); i++) {
+            UUID id = containers.get(i).getId();
+            if (id.equals(movedId)) from = i;
+            if (id.equals(targetId)) to = i;
+        }
+        if (from < 0 || to < 0 || from == to) return;
+
+        Container moved = containers.remove(from);
+        containers.add(from < to ? to - 1 : to, moved);
+        save();
+    }
+
     public void deleteContainer(UUID id) {
         Container container = getContainer(id).orElse(null);
         if (container == null) return;

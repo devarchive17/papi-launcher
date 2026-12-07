@@ -27,6 +27,9 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.control.Tooltip;
+import javafx.scene.input.ClipboardContent;
+import javafx.scene.input.Dragboard;
+import javafx.scene.input.TransferMode;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.FlowPane;
@@ -115,8 +118,8 @@ public class ContainerListPage extends DecoratorAnimatedPage implements Decorato
     private Label headerNameLabel;
 
     private enum SortOrder { A_Z, Z_A, RECENT }
-    private enum ContainerSortOrder { A_Z, Z_A, NEWEST, OLDEST, MOST_MODS }
-    private ContainerSortOrder containerSortOrder = ContainerSortOrder.A_Z;
+    private enum ContainerSortOrder { MANUAL, A_Z, Z_A, NEWEST, OLDEST, MOST_MODS }
+    private ContainerSortOrder containerSortOrder = ContainerSortOrder.MANUAL;
 
     public ContainerListPage() {
         // --- CENTER: Search + 2-column card grid ---
@@ -313,6 +316,8 @@ public class ContainerListPage extends DecoratorAnimatedPage implements Decorato
         }
 
         switch (containerSortOrder) {
+            case MANUAL:
+                break;
             case A_Z:
                 filtered.sort(Comparator.comparing(Container::getName, String.CASE_INSENSITIVE_ORDER));
                 break;
@@ -383,6 +388,10 @@ public class ContainerListPage extends DecoratorAnimatedPage implements Decorato
     private void showContainerSortMenu(JFXButton anchor) {
         PopupMenu popup = new PopupMenu();
         popup.getContent().addAll(
+                new IconedMenuItem(null, i18n("container.sort_manual"), () -> {
+                    containerSortOrder = ContainerSortOrder.MANUAL;
+                    applyFilter();
+                }, null),
                 new IconedMenuItem(null, i18n("container.sort_az"), () -> {
                     containerSortOrder = ContainerSortOrder.A_Z;
                     applyFilter();
@@ -1694,6 +1703,31 @@ public class ContainerListPage extends DecoratorAnimatedPage implements Decorato
             getStyleClass().add("container-card");
             setMaxHeight(Double.MAX_VALUE);
             setOnMouseClicked(e -> selectContainer(container));
+
+            setOnDragDetected(e -> {
+                Dragboard dragboard = startDragAndDrop(TransferMode.MOVE);
+                ClipboardContent content = new ClipboardContent();
+                content.putString(container.getId().toString());
+                dragboard.setContent(content);
+                e.consume();
+            });
+            setOnDragOver(e -> {
+                String draggedId = e.getDragboard().getString();
+                if (draggedId != null && !draggedId.equals(container.getId().toString())) {
+                    e.acceptTransferModes(TransferMode.MOVE);
+                }
+                e.consume();
+            });
+            setOnDragDropped(e -> {
+                String draggedId = e.getDragboard().getString();
+                if (draggedId != null) {
+                    containerSortOrder = ContainerSortOrder.MANUAL;
+                    ContainerManager.getInstance().moveContainer(UUID.fromString(draggedId), container.getId());
+                    refreshList();
+                    e.setDropCompleted(true);
+                }
+                e.consume();
+            });
 
             // --- Version string ------------------------------------------------
             String ver = container.getLinkedVersionId();
