@@ -133,7 +133,14 @@ public final class LauncherHelper {
                 .thenAcceptAsync(executor -> runLater(() -> {
                     launchingStepsPane.setExecutor(executor, false);
                     executor.start();
-                }));
+                }))
+                .whenComplete(Schedulers.javafx(), exception -> {
+                    if (exception != null) {
+                        launchingStepsPane.fireEvent(new DialogCloseEvent());
+                        Controllers.dialog(StringUtils.getStackTrace(exception), i18n("launch.failed"), MessageType.ERROR);
+                    }
+                })
+                .start();
     }
 
     public void makeLaunchScript(File scriptFile) {
