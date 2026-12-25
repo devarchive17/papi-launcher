@@ -36,6 +36,10 @@ public class IconedTwoLineListItem extends HBox {
     public IconedTwoLineListItem() {
         setAlignment(Pos.CENTER);
         setSpacing(16);
+        imageView.setFitWidth(40);
+        imageView.setFitHeight(40);
+        imageView.setPreserveRatio(true);
+        imageView.setSmooth(true);
         imageView.imageProperty().bind(image);
         twoLineListItem.titleProperty().bind(title);
         twoLineListItem.subtitleProperty().bind(subtitle);

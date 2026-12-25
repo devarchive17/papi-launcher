@@ -46,31 +46,31 @@ public final class AboutPage extends StackPane {
         ComponentList papiLauncher = new ComponentList();
         {
             IconedTwoLineListItem launcher = new IconedTwoLineListItem();
-            launcher.setImage(FXUtils.newBuiltinImage(resolveHiDPIImage("/assets/img/icon.png")));
-            launcher.setTitle("PAPI LAUNCHER");
+            launcher.setImage(safeBuiltinImage("/assets/img/icon.png"));
+            launcher.setTitle("PAPI LAUNCHER LEGACY");
             launcher.setSubtitle(Metadata.VERSION);
             launcher.setExternalLink(Metadata.PAPI_WEBSITE_URL);
 
             IconedTwoLineListItem author = new IconedTwoLineListItem();
-            author.setImage(FXUtils.newBuiltinImage(resolveHiDPIImage("/assets/img/endersan17-profile.png")));
+            author.setImage(safeBuiltinImage("/assets/img/endersan17-profile.png"));
             author.setTitle("endersan17");
             author.setSubtitle(i18n("about.papi_launcher.author.statement"));
             author.setExternalLink(Metadata.PAPI_AUTHOR_GITHUB_URL);
 
             IconedTwoLineListItem soystormy = new IconedTwoLineListItem();
-            soystormy.setImage(FXUtils.newBuiltinImage(resolveHiDPIImage("/assets/img/soystormy-profile.png")));
+            soystormy.setImage(safeBuiltinImage("/assets/img/soystormy-profile.png"));
             soystormy.setTitle(i18n("about.soystormy"));
             soystormy.setSubtitle(i18n("about.soystormy.statement"));
             soystormy.setExternalLink("https://github.com/JuanStormy23");
 
             IconedTwoLineListItem discordLink = new IconedTwoLineListItem();
-            discordLink.setImage(FXUtils.newBuiltinImage(resolveHiDPIImage("/assets/img/discord.png")));
+            discordLink.setImage(safeBuiltinImage("/assets/img/discord.png"));
             discordLink.setTitle(i18n("feedback.discord"));
             discordLink.setSubtitle(i18n("feedback.papi_community.discord.statement"));
             discordLink.setExternalLink(Metadata.PAPI_DISCORD_URL);
 
             IconedTwoLineListItem githubLink = new IconedTwoLineListItem();
-            githubLink.setImage(FXUtils.newBuiltinImage(resolveHiDPIImage("/assets/img/github.png")));
+            githubLink.setImage(safeBuiltinImage("/assets/img/github.png"));
             githubLink.setTitle(i18n("feedback.github"));
             githubLink.setSubtitle(i18n("feedback.papi_community.github.statement"));
             githubLink.setExternalLink(Metadata.PAPI_ISSUES_URL);
@@ -81,13 +81,13 @@ public final class AboutPage extends StackPane {
         ComponentList hmclOriginal = new ComponentList();
         {
             IconedTwoLineListItem launcher = new IconedTwoLineListItem();
-            launcher.setImage(FXUtils.newBuiltinImage(resolveHiDPIImage("/assets/img/icon-HMCL.png")));
+            launcher.setImage(safeBuiltinImage("/assets/img/icon-HMCL.png"));
             launcher.setTitle("Hello Minecraft! Launcher (HMCL)");
             launcher.setSubtitle(i18n("about.hmcl_original.author.statement"));
             launcher.setExternalLink(Metadata.PUBLISH_URL);
 
             IconedTwoLineListItem author = new IconedTwoLineListItem();
-            author.setImage(FXUtils.newBuiltinImage(resolveHiDPIImage("/assets/img/yellow_fish.png")));
+            author.setImage(safeBuiltinImage("/assets/img/yellow_fish.png"));
             author.setTitle("huanghongxun");
             author.setSubtitle(i18n("about.author.statement"));
             author.setExternalLink(Metadata.HMCL_BILIBILI_URL);
@@ -163,7 +163,14 @@ public final class AboutPage extends StackPane {
                     }
                     int dotIndex = basePath.lastIndexOf('.');
                     if (dotIndex > 0) {
-                        return basePath.substring(0, dotIndex) + suffix + basePath.substring(dotIndex);
+                        String candidate = basePath.substring(0, dotIndex) + suffix + basePath.substring(dotIndex);
+                        // Solo usar la variante HiDPI si el recurso existe. En pantallas de alta densidad
+                        // (escala > 2x) faltan los archivos @4x/@8x de varios iconos de PAPI, y
+                        // newBuiltinImage lanza ResourceNotFoundError (un Error no captado por
+                        // catch Exception) que mata el launcher al abrir "Acerca de".
+                        if (FXUtils.class.getResource(candidate) != null) {
+                            return candidate;
+                        }
                     }
                 }
             } catch (Exception e) {
@@ -171,6 +178,24 @@ public final class AboutPage extends StackPane {
             }
         }
         return basePath;
+    }
+
+    private static Image safeBuiltinImage(String path) {
+        try {
+            return FXUtils.newBuiltinImage(resolveHiDPIImage(path));
+        } catch (Throwable e) {
+            LOG.warning("Imagen de Acerca de no disponible: " + path, e);
+            return null;
+        }
+    }
+
+    private static Image safeUrlImage(String url) {
+        try {
+            return new Image(url);
+        } catch (Throwable e) {
+            LOG.warning("Imagen de Acerca de no disponible: " + url, e);
+            return null;
+        }
     }
 
     private static ComponentList loadIconedTwoLineList(String path) {
@@ -192,8 +217,8 @@ public final class AboutPage extends StackPane {
                 if (obj.has("image")) {
                     String image = obj.get("image").getAsString();
                     item.setImage(image.startsWith("/")
-                            ? FXUtils.newBuiltinImage(resolveHiDPIImage(image))
-                            : new Image(image));
+                            ? safeBuiltinImage(image)
+                            : safeUrlImage(image));
                 }
 
                 if (obj.has("title"))
