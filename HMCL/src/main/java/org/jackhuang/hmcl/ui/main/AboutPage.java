@@ -46,9 +46,7 @@ public final class AboutPage extends StackPane {
         ComponentList papiLauncher = new ComponentList();
         {
             IconedTwoLineListItem launcher = new IconedTwoLineListItem();
-            launcher.setImage(safeBuiltinImage("/assets/img/icon.png"));
-            launcher.getImageView().setFitWidth(64);
-            launcher.getImageView().setFitHeight(64);
+            launcher.setImage(safeBuiltinImage("/assets/img/icon-og.png"));
             launcher.setTitle("PAPI LAUNCHER LEGACY");
             launcher.setSubtitle(Metadata.VERSION);
             launcher.setExternalLink(Metadata.PAPI_WEBSITE_URL);
