@@ -19,7 +19,7 @@ public final class PapiUpdateChecker {
     public static final String CURRENT_VERSION = Metadata.VERSION;
 
     private static final String GITHUB_API_URL =
-            "https://api.github.com/repos/endersan17/papi-launcher/releases";
+            "https://api.github.com/repos/devarchive17/papi-launcher/releases";
 
     public static PapiRemoteVersion checkForUpdate() {
         try {

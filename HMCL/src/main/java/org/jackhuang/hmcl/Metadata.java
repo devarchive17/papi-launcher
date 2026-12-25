@@ -58,10 +58,10 @@ public final class Metadata {
 
     // Papi Launcher specific URLs
     public static final String PAPI_DISCORD_URL = "https://discord.gg/xvHtwE7QUv";
-    public static final String PAPI_GITHUB_URL = "https://github.com/endersan17/papi-launcher";
+    public static final String PAPI_GITHUB_URL = "https://github.com/devarchive17/papi-launcher";
     public static final String PAPI_AUTHOR_GITHUB_URL = "https://github.com/endersan17";
     public static final String PAPI_WEBSITE_URL = "https://papi-launcher.example.com";
-    public static final String ISSUES_URL = "https://github.com/endersan17/papi-launcher/issues";
+    public static final String ISSUES_URL = "https://github.com/devarchive17/papi-launcher/issues";
     public static final String PAPI_ISSUES_URL = ISSUES_URL;
     public static final String HMCL_GITHUB_URL = "https://github.com/HMCL-dev/HMCL";
     public static final String HMCL_BILIBILI_URL = "https://space.bilibili.com/1445341";

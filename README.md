@@ -9,7 +9,7 @@
 [![License](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![Java](https://img.shields.io/badge/Java-11%2B-orange.svg)](https://adoptium.net/)
 [![Discord](https://img.shields.io/badge/Discord-Join-5865F2.svg)](https://discord.gg/xvHtwE7QUv)
-[![GitHub Releases](https://img.shields.io/github/v/release/endersan17/papi-launcher)](https://github.com/endersan17/papi-launcher/releases)
+[![GitHub Releases](https://img.shields.io/github/v/release/devarchive17/papi-launcher)](https://github.com/devarchive17/papi-launcher/releases)
 
 **PAPI LAUNCHER** is a modern, beautiful, and powerful Minecraft launcher. It is an **open-source fork** of **[HMCL (Hello Minecraft! Launcher)](https://github.com/HMCL-dev/HMCL)** with a refreshed interface, neon themes, and smart containers.
 
@@ -89,17 +89,17 @@ Spanish, English, Chinese, Japanese, Russian, Ukrainian, and Traditional Chinese
 
 ## 📥 Downloads
 
-**Latest version:** [v1.0.0](https://github.com/endersan17/papi-launcher/releases)
+**Latest version:** [v1.0.0](https://github.com/devarchive17/papi-launcher/releases)
 
 ⬇️ **Download the latest release here:**
 
-→ **[Go to Releases Page](https://github.com/endersan17/papi-launcher/releases)**
+→ **[Go to Releases Page](https://github.com/devarchive17/papi-launcher/releases)**
 
 | Platform          | File Type     | Link |
 |-------------------|---------------|------|
-| Windows           | Installer     | [Download .exe](https://github.com/endersan17/papi-launcher/releases) |
-| Linux / macOS     | Script        | [Download .sh](https://github.com/endersan17/papi-launcher/releases) |
-| Universal         | Java JAR      | [Download .jar](https://github.com/endersan17/papi-launcher/releases) |
+| Windows           | Installer     | [Download .exe](https://github.com/devarchive17/papi-launcher/releases) |
+| Linux / macOS     | Script        | [Download .sh](https://github.com/devarchive17/papi-launcher/releases) |
+| Universal         | Java JAR      | [Download .jar](https://github.com/devarchive17/papi-launcher/releases) |
 
 > **Note:** The `.jar` version works on any operating system with Java 11 or higher.
 
@@ -117,7 +117,7 @@ Spanish, English, Chinese, Japanese, Russian, Ukrainian, and Traditional Chinese
 ## 🛠️ Build from Source
 
 ```bash
-git clone https://github.com/endersan17/papi-launcher.git
+git clone https://github.com/devarchive17/papi-launcher.git
 cd papi-launcher
 ./gradlew build
 java -jar build/libs/papi-launcher-*.jar
@@ -138,7 +138,7 @@ Contributions are welcome! Fork → Branch → Commit → Pull Request.
 
 Discord: Join Server
 YouTube: @papilauncher
-GitHub: endersan17/papi-launcher
+GitHub: devarchive17/papi-launcher
 
 
 ## 📜 Credits

@@ -47,6 +47,8 @@ public final class AboutPage extends StackPane {
         {
             IconedTwoLineListItem launcher = new IconedTwoLineListItem();
             launcher.setImage(safeBuiltinImage("/assets/img/icon.png"));
+            launcher.getImageView().setFitWidth(64);
+            launcher.getImageView().setFitHeight(64);
             launcher.setTitle("PAPI LAUNCHER LEGACY");
             launcher.setSubtitle(Metadata.VERSION);
             launcher.setExternalLink(Metadata.PAPI_WEBSITE_URL);
