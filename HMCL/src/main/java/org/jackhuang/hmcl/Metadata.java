@@ -51,10 +51,10 @@ public final class Metadata {
     public static final String HMCL_UPDATE_URL = System.getProperty("hmcl.update_source.override", PUBLISH_URL + "/api/update_link");
 
     public static final String DOCS_URL = "https://docs.hmcl.net";
-    public static final String CONTACT_URL = "https://endersan17.github.io/papi-launcher-web/";
+    public static final String CONTACT_URL = "https://devarchive17.github.io/papi-launcher-web/";
     public static final String CHANGELOG_URL = DOCS_URL + "/changelog/";
     public static final String EULA_URL = DOCS_URL + "/eula/hmcl.html";
-    public static final String GROUPS_URL = "https://endersan17.github.io/papi-launcher-web/";
+    public static final String GROUPS_URL = "https://devarchive17.github.io/papi-launcher-web/";
 
     // Papi Launcher specific URLs
     public static final String PAPI_DISCORD_URL = "https://discord.gg/xvHtwE7QUv";
