@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/icon.png" alt="PAPI Launcher" width="180">
+  <img src="assets/icon.png" alt="PAPI Launcher Legacy" width="180">
 </p>
 <div align="center">
-   <h1>PAPI LAUNCHER</h1>
+   <h1>PAPI LAUNCHER LEGACY</h1>
 </div>
 
 
@@ -11,7 +11,7 @@
 [![Discord](https://img.shields.io/badge/Discord-Join-5865F2.svg)](https://discord.gg/xvHtwE7QUv)
 [![GitHub Releases](https://img.shields.io/github/v/release/devarchive17/papi-launcher)](https://github.com/devarchive17/papi-launcher/releases)
 
-**PAPI LAUNCHER** is a modern, beautiful, and powerful Minecraft launcher. It is an **open-source fork** of **[HMCL (Hello Minecraft! Launcher)](https://github.com/HMCL-dev/HMCL)** with a refreshed interface, neon themes, and smart containers.
+**PAPI LAUNCHER LEGACY** is a modern, beautiful, and powerful Minecraft launcher. It is an **open-source fork** of **[HMCL (Hello Minecraft! Launcher)](https://github.com/HMCL-dev/HMCL)** with a refreshed interface, neon themes, and smart containers.
 
 ![Launcher Preview](assets/launcher-preview.png)
 
@@ -26,7 +26,7 @@ HMCL (Original)
 │
 └── Change: Offline accounts enabled by default
 │
-└── PAPI LAUNCHER (your fork)
+└── PAPI LAUNCHER LEGACY (your fork)
 └── Based on HMCL_offline + new features
 ````
 
@@ -44,7 +44,7 @@ Only **one file** was modified:
 
 **Diff comparison:** [View Commit](https://github.com/HMCL-dev/HMCL/commit/32b7a60d2ae18c8c416db3ee7d8f8e74eed72205)
 
-> ⚠️ **Note:** The intermediate branch may not stay updated. That's why PAPI LAUNCHER exists as a full independent fork.
+> ⚠️ **Note:** The intermediate branch may not stay updated. That's why PAPI LAUNCHER LEGACY exists as a full independent fork.
 
 ---
 
@@ -143,7 +143,7 @@ GitHub: devarchive17/papi-launcher
 
 ## 📜 Credits
 
-endersan17 — Creator of PAPI LAUNCHER
+endersan17 — Creator of PAPI LAUNCHER LEGACY
 huanghongxun — Original creator of HMCL
 SoyStormy — Main contributor & beta tester
 Creator of HMCL_offline

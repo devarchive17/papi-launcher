@@ -7,6 +7,7 @@ Usage:
 Requires: imagemagick, pngquant (optional), python3 with pefile
 """
 
+import shutil
 import struct
 import os
 import subprocess
@@ -84,8 +85,8 @@ def main():
                 else:
                     png_files[s] = out
             else:
-                print("WARNING: ImageMagick not found, cannot generate icons")
-                sys.exit(1)
+                print("WARNING: ImageMagick not found, using original icon.png for all sizes")
+                shutil.copy(icon_png, out)
 
         # Read original exe
         import pefile
